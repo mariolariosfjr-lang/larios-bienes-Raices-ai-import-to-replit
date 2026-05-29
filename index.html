@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Larios Bienes Raíces Avalúos AI</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f5f5f5;
+margin:0;
+}
+header{
+background:#0066cc;
+color:white;
+padding:20px;
+text-align:center;
+}
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:20px;
+}
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+box-sizing:border-box;
+}
+button{
+padding:10px 20px;
+cursor:pointer;
+}
+#resultado,#respuestaAI{
+margin-top:15px;
+padding:15px;
+background:#eee;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Larios Bienes Raíces Avalúos AI</h1>
+<p>Estimación inteligente de propiedades</p>
+</header>
+
+<div class="container">
+
+<input id="ubicacion" placeholder="Ubicación">
+
+<input id="metros" type="number" placeholder="Metros cuadrados">
+
+<input id="habitaciones" type="number" placeholder="Habitaciones">
+
+<button onclick="avaluar()">Calcular Avalúo</button>
+
+<div id="resultado"></div>
+
+<h2>Asistente AI</h2>
+
+<textarea id="pregunta" placeholder="Pregunta sobre bienes raíces"></textarea>
+
+<button onclick="preguntarAI()">Preguntar</button>
+
+<div id="respuestaAI"></div>
+
+</div>
+
+<script>
+function avaluar(){
+const metros=Number(document.getElementById("metros").value)||0;
+const habitaciones=Number(document.getElementById("habitaciones").value)||0;
+
+const valor=(metros*18000)+(habitaciones*250000);
+
+document.getElementById("resultado").innerHTML=
+"Valor estimado: $"+valor.toLocaleString("es-MX")+" MXN";
+}
+
+function preguntarAI(){
+const pregunta=document.getElementById("pregunta").value;
+
+document.getElementById("respuestaAI").innerHTML=
+"Demo AI: "+pregunta+
+"<br><br>Para conectar OpenAI necesitas un backend seguro con tu API key.";
+}
+</script>
+
+</body>
+</html>
